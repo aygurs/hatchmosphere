@@ -1,33 +1,35 @@
-# Hatching Rules
+# Hatching rules
 
-## Light Conditions
+## What decides the creature?
 
-Creatures that hatch in very low light (below 200/1023) tend to develop stealth abilities and nocturnal habits. Shadow-type eggs require near-total darkness to fully develop. Prolonged exposure to darkness strengthens void-based and illusion abilities.
+The egg responds to the environment at the moment you hatch it. The first matching rule wins:
 
-High solar exposure (above 800/1023) during incubation produces Solar or Bloom-type creatures with radiant energy abilities. The longer and more intense the light exposure, the more powerful the creature's energy output becomes.
+| Condition | Type |
+|---|---|
+| Light below 200 | Shadow |
+| Temperature above 30°C | Ember |
+| Humidity above 70% | Aquatic |
+| Light above 800 | Solar |
+| Light above 600 | Bloom |
+| Light below 400 | Moon |
+| Otherwise | Nature |
 
-Dim ambient light (400–600/1023) triggers Moon-phase development, encouraging calm, introspective personalities and gravity or dream-related abilities.
+Light is the raw reading from the LDR on a scale from 0 to 1023, not a lux measurement.
 
-## Temperature Conditions
+## Rarity
 
-Temperature extremes during incubation lock in elemental traits. Creatures incubated above 30°C almost always develop fire or heat-based abilities. Those incubated above 35°C may exhibit volcanic or magma traits.
+Eggs that see unusual conditions may produce rarer creatures. Each extreme condition adds 25 points to the rarity score:
 
-Cold incubation (below 5°C) can intensify Shadow or Moon traits. Balanced temperatures (18–25°C) are ideal for Nature-type development.
+- Light below 100 or above 900.
+- Temperature below 5°C or above 35°C.
+- Humidity below 15% or above 85%.
 
-## Humidity Conditions
+More than 10 interactions add 15 points, or more than 5 interactions add 8 points. A random adjustment of up to 12 points in either direction makes every hatch a little different. Scores are limited to the range 0 to 100. Each type has its own available rarity tiers.
 
-High humidity (above 70%) creates aquatic incubation conditions. Sustained humidity above 85% may produce rarer Aquatic variants with deep-sea abilities.
+## Personality
 
-Very low humidity (below 15%) encourages desert or arid traits, which can shift Ember creatures toward stronger fire tolerance.
+The creature's type gives it a natural personality. After more than 25 interactions, it becomes noticeably friendlier. More than 50 interactions bring out an especially playful side.
 
-## Interaction During Incubation
+## Creature lore
 
-Creatures that experience frequent interaction (5+ button presses) during incubation develop social, curious personalities. They bond more quickly with their caretakers and may gain bonus personality traits.
-
-Very high interaction (10+ presses) can push rarity upward — the creature senses the care given and develops more complex traits as a result.
-
-## Rarity Factors
-
-Rarity is determined by a combination of environmental extremity and caretaker engagement. Each extreme condition (light, temperature, humidity outside normal ranges) contributes to rarity score. Interaction count adds bonus points. A small random factor ensures no two hatches are identical.
-
-Final rarity tiers: Common → Uncommon → Rare → Ultra Rare → Legendary
+The local knowledge entries help choose abilities and evolution hints through weighted random selection. Hatching still uses the same rules even when you're experimenting in demo mode.

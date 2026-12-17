@@ -1,50 +1,45 @@
 # Biomes
 
+These are the places our creatures call home. The actual hatch conditions are checked in priority order, as described in the README.
+
 ## Shadowfell Biome
 
-A cold, lightless realm deep underground. Shadow and Moon creatures originate here. Characterised by near-zero ambient light, high humidity, and perpetual fog. Temperatures range from 5–15°C. The ecosystem is sustained by bioluminescent fungi and thermal vents rather than sunlight. Shadow creatures born in the deepest zones have the most powerful void abilities.
+Deep underground, the only light comes from glowing fungi. Cool caves and gentle geothermal vents make it a cosy home for Shadow creatures. Moon creatures sometimes visit too. Temperatures range from 5 to 15°C, and the mist rarely lifts.
 
-Associated creature types: Shadow, Moon
-Trigger conditions: light < 200, temperature < 15
+Associated types: Shadow, Moon
 
 ## Lunar Highlands
 
-Silvery plateaus at high altitude, bathed in soft reflected moonlight rather than direct sunlight. Moon creatures thrive here. The environment is quiet, with thin air and predictable seasonal cycles. Gravity-manipulation abilities are more pronounced in creatures born near the highland peaks.
+Quiet silver plateaus high above the clouds. Moon creatures enjoy the soft moonlight and peaceful nights, especially near the highest peaks.
 
-Associated creature types: Moon
-Trigger conditions: light 200–400, moderate temperature and humidity
+Associated type: Moon
 
 ## Solar Expanse
 
-High-altitude cliffs with unobstructed sunlight for most of the day. The most intense naturally-lit environment in the known world. Solar and Bloom creatures born here are energetic and fast-growing. UV exposure during hatching amplifies radiant energy abilities significantly.
+Sunny cliffs that catch just about every ray of light. Solar and Bloom creatures love soaking up the sunshine here, and the sunlight helps their radiant energy abilities grow.
 
-Associated creature types: Solar, Bloom
-Trigger conditions: light > 800
+Associated types: Solar, Bloom
 
 ## Sunlit Meadows
 
-Warm, open fields with rich fertile soil and consistent moderate-to-bright light. The most common biome for Bloom creatures. Temperatures are stable (20–30°C) and humidity is moderate. Ideal for growth-based and healing-oriented creatures.
+Warm fields full of fertile soil, flowers and little patches of shade. Bloom creatures flourish here, while Nature creatures are often found wandering through the meadows.
 
-Associated creature types: Bloom, Nature
-Trigger conditions: light 600–800, temperature 18–28
+Associated types: Bloom, Nature
 
 ## Mist Marshes
 
-Deep, perpetually humid wetlands with warm, misty waters. Aquatic creatures are most at home here. The air is thick with moisture, and surface visibility is low. Water temperature is warmer than most aquatic environments, encouraging a diverse ecosystem.
+The warm water and thick mist make the marshes a favourite spot for Aquatic creatures. On particularly foggy days, it can be tricky to spot a creature at all!
 
-Associated creature types: Aquatic
-Trigger conditions: humidity > 70
+Associated type: Aquatic
 
 ## Ember Wastes
 
-A harsh volcanic biome with geothermal vents, lava fields, and extreme ambient heat. Only Ember creatures and a handful of heat-adapted species survive here. Temperatures regularly exceed 40°C. Creatures born in this biome have the most aggressive temperaments.
+A landscape of lava fields and bubbling geothermal vents, where temperatures often climb above 40°C. Ember creatures enjoy the heat and find plenty of places to warm up.
 
-Associated creature types: Ember
-Trigger conditions: temperature > 30
+Associated type: Ember
 
 ## Verdant Forest
 
-Balanced ecosystems with moderate climate, mixed light, and stable humidity. The most common and widespread biome. Nature creatures are born here in great numbers. The diversity of conditions means Nature creatures are generalists — capable in many environments but masters of none.
+A leafy woodland full of little hiding spots and a nicely balanced climate. Nature creatures thrive here, making themselves at home wherever they go.
 
-Associated creature types: Nature
-Trigger conditions: balanced light, temperature, humidity — no extremes
+Associated type: Nature

@@ -1,4 +1,4 @@
-// API service — all calls to the Hatchmosphere backend go through here.
+// API service: all calls to the Hatchmosphere backend go through here.
 // The Vite dev server proxies /api to http://localhost:3000/api.
 
 const BASE_URL = '/api';
@@ -7,10 +7,10 @@ const BASE_URL = '/api';
  * Fetch the latest sensor reading from the server.
  * @returns {Promise<{ light: number, temperature: number, humidity: number, interactionCount: number, timestamp: string }>}
  */
-export async function getLatestReading() {
-  const res = await fetch(`${BASE_URL}/latest-reading`);
-  if (!res.ok) throw new Error('Failed to fetch latest reading');
-  return res.json();
+export async function getLatestReading(signal) {
+  const response = await fetch(`${BASE_URL}/latest-reading`, { signal });
+  if (!response.ok) throw new Error('Failed to fetch latest reading');
+  return response.json();
 }
 
 /**
@@ -19,12 +19,12 @@ export async function getLatestReading() {
  * @returns {Promise<{ success: boolean }>}
  */
 export async function startHatch() {
-  const res = await fetch(`${BASE_URL}/hatch-start`, {
+  const response = await fetch(`${BASE_URL}/hatch-start`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
   });
-  if (!res.ok) throw new Error('Failed to start hatch');
-  return res.json();
+  if (!response.ok) throw new Error('Failed to start hatch');
+  return response.json();
 }
 
 /**
@@ -33,23 +33,23 @@ export async function startHatch() {
  * @returns {Promise<{ success: boolean, creature: object }>}
  */
 export async function hatchEgg(reading) {
-  const res = await fetch(`${BASE_URL}/hatch`, {
+  const response = await fetch(`${BASE_URL}/hatch`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ reading }),
   });
-  if (!res.ok) throw new Error('Failed to hatch egg');
-  return res.json();
+  if (!response.ok) throw new Error('Failed to hatch egg');
+  return response.json();
 }
 
 /**
  * Fetch all creatures hatched this session, newest first.
  * @returns {Promise<Array>}
  */
-export async function getHatchedCreatures() {
-  const res = await fetch(`${BASE_URL}/hatched`);
-  if (!res.ok) throw new Error('Failed to fetch hatched creatures');
-  return res.json();
+export async function getHatchedCreatures(signal) {
+  const response = await fetch(`${BASE_URL}/hatched`, { signal });
+  if (!response.ok) throw new Error('Failed to fetch hatched creatures');
+  return response.json();
 }
 
 /**
@@ -63,11 +63,11 @@ export async function getHatchedCreatures() {
  * @returns {Promise<{ success: boolean }>}
  */
 export async function setLED(ledR, ledG, ledB, ledEffect, name) {
-  const res = await fetch(`${BASE_URL}/set-led`, {
+  const response = await fetch(`${BASE_URL}/set-led`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ledR, ledG, ledB, ledEffect, name }),
   });
-  if (!res.ok) throw new Error('Failed to set LED');
-  return res.json();
+  if (!response.ok) throw new Error('Failed to set LED');
+  return response.json();
 }

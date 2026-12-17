@@ -1,62 +1,28 @@
 import React from 'react';
+import { determineCreatureType } from '../../../shared/creatureEngine.mjs';
+import { creatureTypes } from '../data/environment.js';
+import HatchButton from './HatchButton.jsx';
 
-// Mirrors the logic in server/services/creatureService.js so the UI stays in sync.
-function getEggState(reading) {
-  if (!reading) {
-    return { state: 'Unknown', description: 'Awaiting sensor data...', emoji: '🥚' };
-  }
-
-  const { light, temperature, humidity } = reading;
-
-  if (light < 200) {
-    return { state: 'Shadow', description: 'The egg pulses in the darkness. Something stealthy stirs within.', emoji: '🌑' };
-  }
-  if (temperature > 30) {
-    return { state: 'Ember', description: 'The egg radiates heat. A fierce creature is forming inside.', emoji: '🔥' };
-  }
-  if (humidity > 70) {
-    return { state: 'Aquatic', description: 'The egg glistens with moisture. A water creature is incubating.', emoji: '💧' };
-  }
-  if (light > 800) {
-    return { state: 'Solar', description: 'The egg blazes with captured sunlight. A radiant creature awaits.', emoji: '☀️' };
-  }
-  if (light > 600) {
-    return { state: 'Bloom', description: 'The egg hums with gentle light. A nature creature is blooming.', emoji: '🌸' };
-  }
-  if (light < 400) {
-    return { state: 'Moon', description: 'The egg glows with a soft silver hue. A lunar creature dreams inside.', emoji: '🌙' };
-  }
-  return { state: 'Nature', description: 'The egg sits in balanced harmony. A versatile creature is growing.', emoji: '🌿' };
-}
-
-function EggPanel({ reading, isHatching }) {
-  const eggInfo = getEggState(reading);
+export default function EggPanel({ reading, isHatching, onHatch, canHatch }) {
+  const type = reading ? determineCreatureType(reading) : 'Unknown';
 
   return (
-    <div className={`panel egg-panel egg-state-${eggInfo.state.toLowerCase()}`}>
-      <h2 className="panel-title">🥚 Egg Condition</h2>
-      <div className="egg-display">
-        {/* When hatching, swap the normal emoji for a shaking one */}
-        <span className={`egg-emoji ${isHatching ? 'egg-shaking' : ''}`}>
-          {isHatching ? '🥚' : eggInfo.emoji}
-        </span>
-
-        {isHatching ? (
-          // Hatching state — show pulsing message instead of normal info
-          <>
-            <h3 className="egg-state-name hatching-title">Hatching...</h3>
-            <p className="egg-description">The egg is cracking open. Something is emerging...</p>
-          </>
-        ) : (
-          // Normal state
-          <>
-            <h3 className="egg-state-name">{eggInfo.state} Egg</h3>
-            <p className="egg-description">{eggInfo.description}</p>
-          </>
-        )}
+    <section className={`panel egg-panel type-${type.toLowerCase()}`}>
+      <div className="panel-heading">
+        <h2>Current egg</h2>
+        <span className="connection-status"><span className="status-dot" />{isHatching ? 'Hatching' : canHatch ? 'Ready to hatch' : 'Waiting'}</span>
       </div>
-    </div>
+      <div className="egg-stage" aria-hidden="true">
+        <div className="egg-orbit orbit-outer" />
+        <div className="egg-orbit" />
+        <div className={`egg-art ${isHatching ? 'egg-shaking' : ''}`}><div className="egg-speckles" /></div>
+        <div className="egg-shadow" />
+      </div>
+      <div className="egg-copy" aria-live="polite">
+        <h3>{isHatching ? 'Something is hatching…' : type === 'Unknown' ? 'Mystery egg' : `${type} egg`}</h3>
+        <p>{isHatching ? 'Hold tight! It is almost here.' : creatureTypes[type].description}</p>
+      </div>
+      <HatchButton onHatch={onHatch} isHatching={isHatching} disabled={!canHatch} />
+    </section>
   );
 }
-
-export default EggPanel;

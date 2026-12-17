@@ -1,8 +1,10 @@
-# Evolution Rules
+# Evolution lore
+
+These are creature worldbuilding ideas. The app displays evolution hints, but does not perform evolution or track bonds yet.
 
 ## Overview
 
-Every creature has a base form at hatching. Evolution is triggered by sustained environmental conditions, bond rating, or specific item combinations. Creatures cannot evolve immediately — they require a minimum of 24 hours in stable conditions before the first evolution is possible.
+Every creature has a base form at hatching. Evolution is triggered by sustained environmental conditions, bond rating, or specific item combinations. Creatures cannot evolve immediately. they require a minimum of 24 hours in stable conditions before the first evolution is possible.
 
 ## Shadow Evolution
 
@@ -26,7 +28,7 @@ Every creature has a base form at hatching. Evolution is triggered by sustained 
 
 ## Aquatic Evolution
 
-- **Abyssal form**: Sustain humidity above 80% for 48 consecutive hours. Deep-sea abilities emerge — pressure resistance, sonar, and bioluminescence.
+- **Abyssal form**: Sustain humidity above 80% for 48 consecutive hours. Deep-sea abilities emerge. pressure resistance, sonar, and bioluminescence.
 - **Leviathan variant**: Bond with 3 other Aquatic creatures (hatch 3 Aquatic-type creatures in the same session). The creature grows a second form with area-of-effect water abilities.
 
 ## Ember Evolution

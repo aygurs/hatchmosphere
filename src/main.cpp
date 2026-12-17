@@ -1,6 +1,6 @@
 /*
  * ============================================================
- *  Hatchmosphere — ESP8266 Firmware
+ *  Hatchmosphere: ESP8266 Firmware
  * ============================================================
  *
  *  What this does:
@@ -13,7 +13,7 @@
  *
  *  Hardware wiring:
  *
- *    RGB LED (common anode — connect common pin to 3.3V):
+ *    RGB LED (common anode: connect common pin to 3.3V):
  *      R pin ──[220Ω]── D7 (GPIO 13)
  *      G pin ──[220Ω]── D6 (GPIO 12)
  *      B pin ──[220Ω]── D5 (GPIO 14)
@@ -45,16 +45,16 @@
 #include <WiFiClient.h>
 #include <ArduinoJson.h>
 #include <DHT.h>
-#include "config.h"  // WiFi credentials and server IP — git-ignored
+#include "config.h"  // WiFi credentials and server IP: git-ignored
 
 // ============================================================
 // Pin Definitions
 // ============================================================
 
 const int PIN_LDR    = A0;  // Analogue light sensor (0–1023)
-const int PIN_BUTTON = D1;   // D1 on NodeMCU — push button (active LOW with pull-up)
+const int PIN_BUTTON = D1;   // D1 on NodeMCU: push button (active LOW with pull-up)
 
-// RGB LED pins — one 220Ω resistor on each pin
+// RGB LED pins: one 220Ω resistor on each pin
 const int PIN_LED_R = D7;  // D7
 const int PIN_LED_G = D6;  // D6
 const int PIN_LED_B = D5;  // D5
@@ -64,7 +64,7 @@ const int PIN_LED_B = D5;  // D5
 DHT dht(DHT_PIN, DHT_TYPE);
 
 // ============================================================
-// LED State — updated whenever a new command arrives from server
+// LED State: updated whenever a new command arrives from server
 // ============================================================
 
 // Target colour components (0–255), parsed from the server's hex string
@@ -72,7 +72,7 @@ int ledR = 255;
 int ledG = 255;
 int ledB = 255;
 
-// Current effect name — matches the ledEffect values sent by the server
+// Current effect name: matches the ledEffect values sent by the server
 char ledEffect[16] = "solid";
 
 // Internal timing for LED animations
@@ -148,7 +148,7 @@ int  interactionCount = 0;
 unsigned long lastDebounceTime = 0;
 const unsigned long DEBOUNCE_MS = 500;
 
-// Last known good sensor values — updated each loop from DHT
+// Last known good sensor values: updated each loop from DHT
 float temperature = 22.0;
 float humidity    = 55.0;
 

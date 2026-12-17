@@ -1,4 +1,3 @@
-require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const deviceRoutes = require('./routes/device');
@@ -16,8 +15,8 @@ app.use('/api', deviceRoutes);
 app.use('/api', hatchRoutes);
 
 // Health check
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+app.get('/health', (request, response) => {
+  response.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
 // --- Start ---

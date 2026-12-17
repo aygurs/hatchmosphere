@@ -1,10 +1,5 @@
-// Fallback knowledge base for Hatchmosphere.
-//
-// These documents are indexed in Azure AI Search / Foundry IQ.
-// This local copy serves as a fallback when Azure credentials are not configured
-// or when a search request fails. See foundryIqService.js for the main retrieval logic.
-
-const mockKnowledge = [
+// Local creature lore used for weighted trait selection.
+const knowledgeEntries = [
   {
     id: 'hatching-rules-01',
     source: 'hatching-rules.md',
@@ -85,4 +80,4 @@ const mockKnowledge = [
   },
 ];
 
-module.exports = mockKnowledge;
+export default knowledgeEntries;

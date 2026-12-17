@@ -1,7 +1,7 @@
 #pragma once
 
 // ============================================================
-//  Hatchmosphere — Local Configuration
+//  Hatchmosphere: Local Configuration
 // ============================================================
 
 #define WIFI_SSID     "YOUR_WIFI_NAME"

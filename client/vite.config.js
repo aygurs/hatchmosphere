@@ -1,11 +1,14 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 
 export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
-    // Proxy /api calls to the Express server so we avoid CORS issues in dev
+    fs: {
+      allow: [fileURLToPath(new URL('.', import.meta.url)), fileURLToPath(new URL('../shared', import.meta.url))],
+    },
     proxy: {
       '/api': {
         target: 'http://localhost:3000',

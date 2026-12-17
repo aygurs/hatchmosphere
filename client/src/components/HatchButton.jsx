@@ -1,22 +1,10 @@
 import React from 'react';
+import Icon from './Icon.jsx';
 
-function HatchButton({ onHatch, isHatching }) {
+export default function HatchButton({ onHatch, isHatching, disabled }) {
   return (
-    <div className="panel hatch-panel">
-      <button
-        className={`hatch-button ${isHatching ? 'hatching' : ''}`}
-        onClick={onHatch}
-        disabled={isHatching}
-      >
-        {isHatching ? '🌀 Hatching...' : '🐣 Hatch Egg'}
-      </button>
-      {isHatching && (
-        <p className="hatching-message">
-          The egg is cracking... reading the environment...
-        </p>
-      )}
-    </div>
+    <button type="button" className="primary-button" onClick={onHatch} disabled={isHatching || disabled}>
+      <Icon name="egg" /><span>{isHatching ? 'Hatching…' : 'Hatch egg'}</span><Icon name="arrow" />
+    </button>
   );
 }
-
-export default HatchButton;

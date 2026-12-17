@@ -7,7 +7,7 @@ const creatureService = require('../services/creatureService');
 // Called the moment the user clicks "Hatch Egg".
 // Immediately makes the LED flash white so the physical device reacts
 // while the frontend plays its hatching animation.
-router.post('/hatch-start', (req, res) => {
+router.post('/hatch-start', (request, response) => {
   state.deviceCommand = {
     ledR: 255,
     ledG: 255,
@@ -15,17 +15,17 @@ router.post('/hatch-start', (req, res) => {
     ledEffect: 'flash',
     message: 'Hatching...',
   };
-  res.json({ success: true });
+  response.json({ success: true });
 });
 
 // POST /api/hatch
 // Triggered when the user clicks "Hatch Egg" in the web app.
 // Reads the current sensor state, generates a creature, and updates the device command.
-router.post('/hatch', async (req, res) => {
+router.post('/hatch', async (request, response) => {
   try {
     // Use the reading snapshotted at click time if the client sent one.
     // Fall back to the latest server-side reading if not.
-    const reading = req.body.reading || state.latestReading;
+    const reading = request.body.reading || state.latestReading;
 
     // Generate a creature based on the current sensor reading
     const creature = await creatureService.generateCreature(reading);
@@ -45,27 +45,27 @@ router.post('/hatch', async (req, res) => {
     creature.hatchedAt = new Date().toISOString();
     state.hatchedCreatures.unshift(creature);
 
-    res.json({ success: true, creature });
-  } catch (err) {
-    console.error('Hatch error:', err);
-    res.status(500).json({ error: 'Failed to hatch creature' });
+    response.json({ success: true, creature });
+  } catch (error) {
+    console.error('Hatch error:', error);
+    response.status(500).json({ error: 'Failed to hatch creature' });
   }
 });
 
 // GET /api/hatched
 // Returns all creatures hatched this session, newest first.
-router.get('/hatched', (req, res) => {
-  res.json(state.hatchedCreatures);
+router.get('/hatched', (request, response) => {
+  response.json(state.hatchedCreatures);
 });
 
 // POST /api/set-led
 // Update the LED to match a creature's colour and effect.
 // Called when user clicks a creature in the history.
-router.post('/set-led', (req, res) => {
+router.post('/set-led', (request, response) => {
   try {
-    const { ledR, ledG, ledB, ledEffect, name } = req.body;
+    const { ledR, ledG, ledB, ledEffect, name } = request.body;
     if (ledR === undefined || ledG === undefined || ledB === undefined || !ledEffect) {
-      return res.status(400).json({ error: 'Missing ledR, ledG, ledB, or ledEffect' });
+      return response.status(400).json({ error: 'Missing ledR, ledG, ledB, or ledEffect' });
     }
     state.deviceCommand = {
       ledR,
@@ -74,10 +74,10 @@ router.post('/set-led', (req, res) => {
       ledEffect,
       message: `Viewing: ${name}`,
     };
-    res.json({ success: true });
-  } catch (err) {
-    console.error('Set LED error:', err);
-    res.status(500).json({ error: 'Failed to set LED' });
+    response.json({ success: true });
+  } catch (error) {
+    console.error('Set LED error:', error);
+    response.status(500).json({ error: 'Failed to set LED' });
   }
 });
 

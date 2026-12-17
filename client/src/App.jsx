@@ -1,113 +1,154 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import Header from './components/Header.jsx';
 import SensorPanel from './components/SensorPanel.jsx';
 import EggPanel from './components/EggPanel.jsx';
-import HatchButton from './components/HatchButton.jsx';
 import CreatureCard from './components/CreatureCard.jsx';
-import SourcesPanel from './components/SourcesPanel.jsx';
 import HatchHistory from './components/HatchHistory.jsx';
-import { getLatestReading, hatchEgg, startHatch, getHatchedCreatures, setLED } from './services/api.js';
+import useHardware from './hooks/useHardware.js';
+import { initialDemoReading, formatTime } from './data/environment.js';
+import { hatchEgg, startHatch, setLED } from './services/api.js';
+import { generateCreature } from '../../shared/creatureEngine.mjs';
 
-function App() {
-  const [reading, setReading] = useState(null);
-  const [creature, setCreature] = useState(null);
-  const [hatchHistory, setHatchHistory] = useState([]);
+const hatchDuration = 3000;
+const modeStorageKey = 'hatchmosphere-mode';
+
+function getInitialMode() {
+  try {
+    return localStorage.getItem(modeStorageKey) === 'demo' ? 'demo' : 'hardware';
+  } catch {
+    return 'hardware';
+  }
+}
+
+export default function App() {
+  const [mode, setMode] = useState(getInitialMode);
+  const [startupFallback, setStartupFallback] = useState(false);
+  const initialConnection = useRef(mode === 'hardware');
+  const [demoReading, setDemoReading] = useState({ ...initialDemoReading });
+  const [demoHistory, setDemoHistory] = useState([]);
+  const [demoCreature, setDemoCreature] = useState(null);
+  const [hardwareCreature, setHardwareCreature] = useState(null);
   const [isHatching, setIsHatching] = useState(false);
   const [error, setError] = useState(null);
+  const isDemo = mode === 'demo';
+  const hardware = useHardware(!isDemo);
 
-  // Fetch the hatch history once on mount
   useEffect(() => {
-    getHatchedCreatures().then(setHatchHistory).catch(() => {});
-  }, []);
+    if (mode !== 'hardware' || !initialConnection.current) return;
 
-  // Poll the latest sensor reading from the server every 2 seconds
+    if (hardware.status === 'connected') {
+      initialConnection.current = false;
+    } else if (hardware.status === 'disconnected') {
+      initialConnection.current = false;
+      setStartupFallback(true);
+      setMode('demo');
+    }
+  }, [mode, hardware.status]);
+
   useEffect(() => {
-    const poll = async () => {
-      try {
-        const data = await getLatestReading();
-        setReading(data);
-        setError(null);
-      } catch {
-        setError('Could not connect to server. Is it running on port 3000?');
-      }
-    };
+    try {
+      localStorage.setItem(modeStorageKey, mode);
+    } catch {
+      // Mode switching still works if browser storage is unavailable.
+    }
+  }, [mode]);
 
-    poll(); // fire immediately on mount
-    const interval = setInterval(poll, 2000);
-    return () => clearInterval(interval);
-  }, []);
+  const reading = isDemo ? demoReading : hardware.reading;
+  const history = isDemo ? demoHistory : hardware.history;
+  const creature = isDemo ? demoCreature : hardwareCreature;
+  const canHatch = isDemo || (hardware.serverConnected && Boolean(reading));
 
-  const handleHatch = useCallback(async () => {
+  function handleModeChange(nextMode) {
+    if (isHatching) return;
+    initialConnection.current = false;
+    setStartupFallback(false);
+    setError(null);
+    if (nextMode === 'hardware') hardware.reconnect();
+    setMode(nextMode);
+  }
+
+  function handleSensorChange(sensorKey, value) {
+    setDemoReading((previousReading) => ({ ...previousReading, [sensorKey]: value }));
+  }
+
+  async function handleHatch() {
+    if (isHatching || !canHatch) return;
     setIsHatching(true);
+    setError(null);
+    const readingAtClick = { ...reading };
+    // The backend connection flag is UI metadata, not part of the sensor snapshot.
+    delete readingAtClick.deviceConnected;
+    if (isDemo) readingAtClick.timestamp = new Date().toISOString();
+
+    const setCreature = isDemo ? setDemoCreature : setHardwareCreature;
+    const setHistory = isDemo ? setDemoHistory : hardware.setHistory;
     setCreature(null);
 
-    // Snapshot the sensor reading right away so the creature is based on the conditions at the moment of clicking
-    const readingAtClick = reading;
-
     try {
-      // 1. Tell the server to flash the LED right away
-      await startHatch();
+      if (!isDemo) await startHatch();
+      await new Promise((resolve) => setTimeout(resolve, hatchDuration));
 
-      // 2. Wait 3 seconds so the shaking egg animation plays
-      await new Promise((resolve) => setTimeout(resolve, 3000));
+      // Demo never uses the HTTP API or changes the physical LED.
+      const nextCreature = isDemo
+        ? await generateCreature(readingAtClick)
+        : (await hatchEgg(readingAtClick)).creature;
 
-      // 3. Generate the creature using the snapshotted reading
-      const result = await hatchEgg(readingAtClick);
-      setCreature(result.creature);
-      // Add the new creature to the top of the local history list
-      setHatchHistory((prev) => [result.creature, ...prev]);
-      setError(null);
+      setCreature(nextCreature);
+      setHistory((previousHistory) => [nextCreature, ...previousHistory]);
     } catch {
-      setError('Hatching failed. Please try again.');
+      setError('Something went wrong while hatching. Give it another try.');
     } finally {
       setIsHatching(false);
     }
-  }, [reading]);
+  }
 
-  const handleSelectHistoryCreature = async (historyCreature) => {
-    try {
-      // Show the creature
-      setCreature(historyCreature);
-      // Update the LED to this creature's colour and effect
-      await setLED(historyCreature.r, historyCreature.g, historyCreature.b, historyCreature.ledEffect, historyCreature.name);
-      setError(null);
-    } catch {
-      setError('Failed to select creature. Please try again.');
+  async function handleSelectCreature(selectedCreature) {
+    if (isHatching) return;
+    setError(null);
+    if (isDemo) {
+      setDemoCreature(selectedCreature);
+      return;
     }
-  };
+
+    setHardwareCreature(selectedCreature);
+    try {
+      await setLED(selectedCreature.r, selectedCreature.g, selectedCreature.b, selectedCreature.ledEffect, selectedCreature.name);
+    } catch {
+      setError('Could not update the device LED. Try selecting the creature again.');
+    }
+  }
 
   return (
-    <div className="app-container">
-      <header className="app-header">
-        <h1 className="app-title">🥚Hatchmosphere</h1>
-        <p className="app-tagline">Where your environment decides what hatches.</p>
-      </header>
+    <>
+      <Header mode={mode} onModeChange={handleModeChange} isHatching={isHatching}
+        connectionStatus={hardware.status} serverConnected={hardware.serverConnected} deviceConnected={hardware.serverConnected && hardware.reading?.deviceConnected} />
+      <main className="app-container">
+        <div className="page-heading">
+          <div><h1>Incubator</h1><p>Discover what grows in your environment.</p></div>
+          <span className="reading-time">{isDemo ? 'Simulated readings' : hardware.serverConnected && reading?.deviceConnected
+            ? `Last reading · ${formatTime(reading.timestamp)}` : hardware.serverConnected ? 'Using last or default readings' : hardware.status === 'disconnected' ? 'Polling paused' : 'Connecting to server'}</span>
+        </div>
 
-      {error && <div className="error-banner">{error}</div>}
+        {startupFallback && isDemo && (
+          <div className="notice" role="status">Couldn't reach the server, so you're in demo mode. Start the backend and select Use hardware whenever you're ready.</div>
+        )}
+        {!isDemo && hardware.status === 'disconnected' && (
+          <div className="notice connection-notice">
+            <p role="status">Server disconnected. Sensor polling is paused. Start the backend and reconnect, or switch to demo mode.</p>
+            <button type="button" className="secondary-button" onClick={hardware.reconnect} disabled={isHatching}>Reconnect</button>
+          </div>
+        )}
+        {error && <div className="notice error-notice" role="alert">{error}</div>}
 
-      <main className="app-main">
-        <section className="left-panel">
-          <SensorPanel reading={reading} />
-          <EggPanel reading={reading} isHatching={isHatching} />
-          <HatchButton onHatch={handleHatch} isHatching={isHatching} />
-        </section>
-
-        <section className="right-panel">
-          {creature ? (
-            <>
-              <CreatureCard creature={creature} />
-              <SourcesPanel sources={creature.sourcesUsed} />
-            </>
-          ) : (
-            <div className="empty-state">
-              <span className="empty-icon">&#127761;</span>
-              <p>Hatch an egg to discover your creature.</p>
-            </div>
-          )}
-          <HatchHistory creatures={hatchHistory} onCreatureClick={handleSelectHistoryCreature} />
-        </section>
+        <SensorPanel reading={reading} isDemo={isDemo} isHatching={isHatching}
+          onChange={handleSensorChange} onReset={() => setDemoReading({ ...initialDemoReading })} />
+        <div className="incubator-layout">
+          <EggPanel reading={reading} isHatching={isHatching} onHatch={handleHatch} canHatch={canHatch} />
+          <CreatureCard creature={creature} isHatching={isHatching} />
+        </div>
+        <HatchHistory creatures={history} onCreatureClick={handleSelectCreature}
+          selectedCreature={creature} isHatching={isHatching} />
       </main>
-    </div>
+    </>
   );
 }
-
-export default App;

@@ -2,6 +2,7 @@
 // Both route files import this module so they share the same object reference.
 
 const state = {
+  lastDeviceReadingAt: null,
   // The latest sensor reading received from the ESP8266
   latestReading: {
     light: 512,

@@ -1,8 +1,8 @@
 # ============================================================
-#  Hatchmosphere — .gitignore
+#  Hatchmosphere: .gitignore
 # ============================================================
 
-# Local firmware credentials — never commit these
+# Local firmware credentials: never commit these
 src/config.h
 
 # Node modules
@@ -22,3 +22,7 @@ server/.env
 # OS
 .DS_Store
 Thumbs.db
+
+# PlatformIO-generated editor files
+.vscode/c_cpp_properties.json
+.vscode/launch.json

@@ -4,8 +4,8 @@ const state = require('../state');
 
 // POST /api/device-reading
 // The ESP8266 calls this endpoint every second with its latest sensor values.
-router.post('/device-reading', (req, res) => {
-  const { light, temperature, humidity, interactionCount } = req.body;
+router.post('/device-reading', (request, response) => {
+  const { light, temperature, humidity, interactionCount } = request.body;
 
   // Require at least one sensor value
   if (
@@ -13,7 +13,7 @@ router.post('/device-reading', (req, res) => {
     temperature === undefined &&
     humidity === undefined
   ) {
-    return res.status(400).json({ error: 'No sensor data provided' });
+    return response.status(400).json({ error: 'No sensor data provided' });
   }
 
   // Merge new values into shared state, keeping old values for missing fields
@@ -25,22 +25,26 @@ router.post('/device-reading', (req, res) => {
     timestamp: new Date().toISOString(),
   };
 
+  state.lastDeviceReadingAt = Date.now();
   console.log('Received reading:', state.latestReading);
 
-  // Return only the LED command — the firmware doesn't need the full reading echoed back.
-  res.json({ success: true, command: state.deviceCommand });
+  // Return only the LED command: the firmware doesn't need the full reading echoed back.
+  response.json({ success: true, command: state.deviceCommand });
 });
 
 // GET /api/latest-reading
 // The React frontend polls this every 2 seconds to show live sensor data.
-router.get('/latest-reading', (req, res) => {
-  res.json(state.latestReading);
+router.get('/latest-reading', (request, response) => {
+  response.json({
+    ...state.latestReading,
+    deviceConnected: state.lastDeviceReadingAt !== null && Date.now() - state.lastDeviceReadingAt < 5000,
+  });
 });
 
 // GET /api/device-command
 // The ESP8266 polls this to know what LED colour and effect to display.
-router.get('/device-command', (req, res) => {
-  res.json(state.deviceCommand);
+router.get('/device-command', (request, response) => {
+  response.json(state.deviceCommand);
 });
 
 module.exports = router;

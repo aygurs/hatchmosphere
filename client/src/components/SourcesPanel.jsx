@@ -1,27 +1,20 @@
 import React from 'react';
+import Icon from './Icon.jsx';
 
-function SourcesPanel({ sources }) {
-  if (!sources || sources.length === 0) return null;
+const sourceLabels = {
+  'hatching-rules.md': 'Hatching rules',
+  'creature-types.md': 'Creature types',
+  'biomes.md': 'Biomes',
+  'evolution-rules.md': 'Evolution rules',
+};
 
+export default function SourcesPanel({ sources }) {
+  if (!sources?.length) return null;
   return (
-    <div className="panel sources-panel">
-      <h2 className="panel-title">📚 Knowledge Sources</h2>
-      <p className="sources-description">
-        This creature was generated using the following knowledge documents:
-      </p>
-      <ul className="sources-list">
-        {sources.map((source) => (
-          <li key={source} className="source-item">
-            <span className="source-icon">📄</span>
-            <span className="source-name">{source}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="sources-note">
-        ✅ Knowledge retrieved from Azure AI Search / Foundry IQ semantic search.
-      </p>
-    </div>
+    <details className="sources">
+      <summary>Creature lore <Icon name="chevron" /></summary>
+      <p>Local lore that helped choose its ability and evolution hint.</p>
+      <ul>{sources.map((source) => <li key={source}>{sourceLabels[source] || source}</li>)}</ul>
+    </details>
   );
 }
-
-export default SourcesPanel;

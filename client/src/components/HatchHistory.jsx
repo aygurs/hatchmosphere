@@ -1,46 +1,28 @@
 import React from 'react';
+import CreatureMark from './CreatureMark.jsx';
+import Rarity from './Rarity.jsx';
+import { formatTime } from '../data/environment.js';
 
-// Rarity colours — matches CreatureCard
-const rarityColors = {
-  Common: '#aaaaaa',
-  Uncommon: '#4caf50',
-  Rare: '#2196f3',
-  'Ultra Rare': '#9c27b0',
-  Legendary: '#ff9800',
-};
-
-function HatchHistory({ creatures, onCreatureClick }) {
-  if (!creatures || creatures.length === 0) {
-    return null;
-  }
-
-  const handleClick = (creature) => {
-    if (onCreatureClick) {
-      onCreatureClick(creature);
-    }
-  };
-
+export default function HatchHistory({ creatures, onCreatureClick, selectedCreature, isHatching }) {
   return (
-    <div className="panel hatch-history">
-      <h2 className="panel-title">📜 This Session ({creatures.length} hatched)</h2>
-      <ul className="history-list">
-        {creatures.map((creature, index) => (
-          <li key={index} className="history-item" onClick={() => handleClick(creature)}>
-            <span className="history-name" style={{ color: rarityColors[creature.rarity] || '#aaaaaa' }}>
-              {creature.name}
-            </span>
-            <span className="history-type">{creature.type}</span>
-            <span className="history-rarity" style={{ color: rarityColors[creature.rarity] || '#aaaaaa' }}>
-              {creature.rarity}
-            </span>
-            <span className="history-time">
-              {new Date(creature.hatchedAt).toLocaleTimeString()}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className="history-section">
+      <div className="panel-heading"><h2>Hatch history</h2><span className="muted">{creatures.length} this session</span></div>
+      {creatures.length === 0 ? <p className="history-empty">Your discoveries will appear here.</p> : (
+        <ul className="history-list">
+          {creatures.map((creature, index) => (
+            <li key={`${creature.hatchedAt}-${index}`}>
+              <button type="button" className="history-item" disabled={isHatching}
+                onClick={() => onCreatureClick(creature)} aria-pressed={selectedCreature === creature}>
+                <CreatureMark type={creature.type} compact />
+                <span className="history-name">{creature.name}</span>
+                <span className="history-type">{creature.type}</span>
+                <Rarity rarity={creature.rarity} />
+                <time dateTime={creature.hatchedAt}>{formatTime(creature.hatchedAt)}</time>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
-
-export default HatchHistory;

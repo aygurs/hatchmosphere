@@ -1,14 +1,49 @@
 <p align="center">
-  <img src="client/public/favicon.svg" width="80" alt="Hatchmosphere egg logo">
+  <img src="client/public/favicon.svg" width="100" alt="Hatchmosphere logo" />
 </p>
 
 <h1 align="center">Hatchmosphere</h1>
 
-<p align="center">Discover what grows in your environment.</p>
+<p align="center">
+  <strong>An IoT-powered creature hatchery shaped by the world around you.</strong>
+</p>
 
-Hatchmosphere is a little creature hatchery powered by real-world environmental conditions. An ESP8266 reads light, temperature, humidity and button interactions. The web app turns those readings into creatures with different names, personalities, abilities, rarities and evolution hints. The physical egg changes colour when a creature hatches.
+<p align="center">
+  Explore how light, temperature, humidity and interactions influence the creatures you discover.
+</p>
 
-Don't have the hardware? Switch to demo mode and adjust the four sensor values yourself. Both modes use the same creature generation rules.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-1A2724?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-1A2724?style=flat-square&logo=vite&logoColor=646CFF" alt="Vite" />
+  <img src="https://img.shields.io/badge/JavaScript-1A2724?style=flat-square&logo=javascript&logoColor=F7DF1E" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/Node.js-1A2724?style=flat-square&logo=nodedotjs&logoColor=83CD29" alt="Node.js" />
+  <img src="https://img.shields.io/badge/C++-1A2724?style=flat-square&logo=cplusplus&logoColor=90B5E0" alt="C++" />
+  <img src="https://img.shields.io/badge/ESP8266-1A2724?style=flat-square&logo=espressif&logoColor=E7352C" alt="ESP8266" />
+  <img src="https://img.shields.io/badge/PlatformIO-1A2724?style=flat-square&logo=platformio&logoColor=F5822A" alt="PlatformIO" />
+</p>
+
+<p align="center">
+  <a href="https://aygurs.github.io/hatchmosphere/">
+    <img src="https://img.shields.io/badge/Explore%20the%20live%20demo-A9D58C?style=for-the-badge&logo=github&logoColor=16241A" alt="Explore the live demo" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#hardware">Hardware</a> ·
+  <a href="#development">Development</a>
+</p>
+
+---
+
+Hatchmosphere combines embedded hardware with procedural creature generation.
+Real-world sensor readings shape each creature's type, rarity, personality and
+abilities, while a physical RGB LED brings the hatching experience to life.
+
+Don't have the hardware? Try demo mode to experiment with different
+environmental conditions directly in your browser.
 
 ## Features
 
